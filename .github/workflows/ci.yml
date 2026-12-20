@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  fortran:
+    # Every Fortran program builds and passes its own checks on all three systems.
+    name: Fortran (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: fortran-lang/setup-fortran@v1
+        id: setup-fortran
+        with:
+          compiler: gcc
+          version: 13
+      - uses: fortran-lang/setup-fpm@v12
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build
+        shell: bash
+        env:
+          FPM_FC: ${{ steps.setup-fortran.outputs.fc }}
+        run: fpm build --profile release
+      - name: Run every program and its checks
+        shell: bash
+        env:
+          FPM_FC: ${{ steps.setup-fortran.outputs.fc }}
+        run: |
+          status=0
+          for prog in $(sed -n 's/^name = "\(.*\)"$/\1/p' fpm.toml | tail -n +2); do
+            echo "::group::$prog"
+            fpm run --profile release "$prog" || { echo "::error::$prog failed"; status=1; }
+            echo "::endgroup::"
+          done
+          exit $status
+
+  julia:
+    # The full run: Fortran first, then every Julia solution, its checks and the
+    # comparison with the Fortran numbers. Plots are drawn; GIFs are skipped.
+    name: Fortran + Julia (ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: fortran-lang/setup-fortran@v1
+        id: setup-fortran
+        with:
+          compiler: gcc
+          version: 13
+      - uses: fortran-lang/setup-fpm@v12
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.12'
+      - uses: julia-actions/cache@v3
+      - name: Install Julia packages
+        run: julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+      - name: Run everything
+        env:
+          FPM_FC: ${{ steps.setup-fortran.outputs.fc }}
+          GKSwstype: '100'
+          MECH_NO_ANIMATIONS: '1'
+        run: julia --project run.jl
+      - name: Check tables written
+        if: always()
+        run: ls -l output/checks

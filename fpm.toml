@@ -1,0 +1,57 @@
+name = "theoretical-mechanics"
+version = "0.1.0"
+license = "MIT"
+
+[build]
+auto-executables = false
+auto-tests = false
+auto-examples = false
+
+[fortran]
+implicit-typing = false
+implicit-external = false
+source-form = "free"
+
+[library]
+source-dir = "src"
+
+[[executable]]
+name = "free_fall"
+source-dir = "basics/01-free-fall/fortran"
+main = "free_fall.f90"
+
+[[executable]]
+name = "harmonic_oscillator"
+source-dir = "basics/02-harmonic-oscillator/fortran"
+main = "harmonic_oscillator.f90"
+
+[[executable]]
+name = "damped_oscillator"
+source-dir = "basics/03-damped-oscillator/fortran"
+main = "damped_oscillator.f90"
+
+[[executable]]
+name = "simple_pendulum"
+source-dir = "basics/04-simple-pendulum/fortran"
+main = "simple_pendulum.f90"
+
+[[executable]]
+name = "double_pendulum"
+source-dir = "basics/05-double-pendulum/fortran"
+main = "double_pendulum.f90"
+
+[[executable]]
+name = "central_force_orbit"
+source-dir = "basics/06-central-force-orbit/fortran"
+main = "central_force_orbit.f90"
+
+[[executable]]
+name = "projectile_motion"
+source-dir = "basics/07-projectile-motion/fortran"
+main = "projectile_motion.f90"
+
+[[executable]]
+name = "rigid_body_rotation"
+source-dir = "basics/08-rigid-body-rotation/fortran"
+main = "rigid_body_rotation.f90"
+

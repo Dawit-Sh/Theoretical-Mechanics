@@ -1,0 +1,11 @@
+# Claude Code files stay local
+.claude/
+CLAUDE.md
+
+# build and run output
+build/
+output/**/*.csv
+output/**/*.tsv
+*.mod
+*.o
+*.exe
