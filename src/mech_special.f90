@@ -82,6 +82,7 @@ contains
       x = (a + b)/2
       if (b - a <= tol) exit
       fx = f(x)
+      if (fx == 0.0_dp) exit
       if (sign(1.0_dp, fx) == sign(1.0_dp, fa)) then
         a = x
         fa = fx

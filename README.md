@@ -18,7 +18,7 @@ This repo grew out of [Theoretical-Mechanics-Julia](https://github.com/Dawit-Sh/
 | 4 | [Restricted three-body problem](problems/04-restricted-three-body/) | Lagrange points; Jacobi constant; Routh's stability limit $\mu \approx 0.0385$ | [f90](problems/04-restricted-three-body/fortran/restricted_three_body.f90) | [jl](problems/04-restricted-three-body/julia/restricted_three_body.jl) |
 | 5 | [Three-body figure-eight](problems/05-figure-eight/) | back at the start after one period $T \approx 6.3259$ | [f90](problems/05-figure-eight/fortran/figure_eight.f90) | [jl](problems/05-figure-eight/julia/figure_eight.jl) |
 | 6 | [Hénon-Heiles chaos](problems/06-henon-heiles/) | Poincaré sections; Lyapunov exponents near zero on a torus, positive in the chaotic sea | [f90](problems/06-henon-heiles/fortran/henon_heiles.f90) | [jl](problems/06-henon-heiles/julia/henon_heiles.jl) |
-| 7 | [Perihelion precession of Mercury](problems/07-perihelion-precession/) | 42.98 arcseconds per century from the turning Runge-Lenz vector | [f90](problems/07-perihelion-precession/fortran/perihelion_precession.f90) | [jl](problems/07-perihelion-precession/julia/perihelion_precession.jl) |
+| 7 | [Perihelion precession of Mercury](problems/07-perihelion-precession/) | 42.98 arcseconds per century from where each perihelion falls; the exact advance from an elliptic integral | [f90](problems/07-perihelion-precession/fortran/perihelion_precession.f90) | [jl](problems/07-perihelion-precession/julia/perihelion_precession.jl) |
 | 8 | [Fermi-Pasta-Ulam-Tsingou](problems/08-fput/) | energy returns to mode 1 (recurrence); normal-mode frequencies of the linear chain | [f90](problems/08-fput/fortran/fput.f90) | [jl](problems/08-fput/julia/fput.jl) |
 | 9 | [Brachistochrone and tautochrone](problems/09-brachistochrone/) | the fastest path found with no cycloid assumed lands on the cycloid; the cycloid's period is the same at every amplitude | [f90](problems/09-brachistochrone/fortran/brachistochrone.f90) | [jl](problems/09-brachistochrone/julia/brachistochrone.jl) |
 | 10 | [Symplectic against Runge-Kutta](problems/10-symplectic-vs-rk/) | over $10^5$ Kepler orbits the RK energy error drifts, the symplectic one stays bounded | [f90](problems/10-symplectic-vs-rk/fortran/symplectic_vs_rk.f90) | [jl](problems/10-symplectic-vs-rk/julia/symplectic_vs_rk.jl) |
@@ -35,6 +35,33 @@ This repo grew out of [Theoretical-Mechanics-Julia](https://github.com/Dawit-Sh/
 | 6 | [Central-force orbit](basics/06-central-force-orbit/) | energy, angular momentum, Runge-Lenz vector, Kepler's third law | [f90](basics/06-central-force-orbit/fortran/central_force_orbit.f90) | [jl](basics/06-central-force-orbit/julia/central_force_orbit.jl) |
 | 7 | [Projectile motion](basics/07-projectile-motion/) | exact flight time, range and height | [f90](basics/07-projectile-motion/fortran/projectile_motion.f90) | [jl](basics/07-projectile-motion/julia/projectile_motion.jl) |
 | 8 | [Rigid body rotation](basics/08-rigid-body-rotation/) | kinetic energy and the size of $\mathbf L$ | [f90](basics/08-rigid-body-rotation/fortran/rigid_body_rotation.f90) | [jl](basics/08-rigid-body-rotation/julia/rigid_body_rotation.jl) |
+
+## A few of the animations
+
+<table>
+<tr>
+<td><img src="animations/p01-heavy-top.gif" width="260" alt="Heavy top: the tip of the axis traces loops between two circles"></td>
+<td><img src="animations/p02-intermediate-axis.gif" width="260" alt="A body spun about its middle axis flips over again and again"></td>
+<td><img src="animations/p04-restricted-three-body.gif" width="260" alt="Tadpole and horseshoe orbits in the rotating frame of two masses"></td>
+</tr>
+<tr>
+<td align="center">Heavy top</td>
+<td align="center">Intermediate axis flip</td>
+<td align="center">Restricted three-body</td>
+</tr>
+<tr>
+<td><img src="animations/p05-figure-eight.gif" width="260" alt="Three equal masses chase each other around a figure eight"></td>
+<td><img src="animations/p08-fput-chain.gif" width="260" alt="The FPUT chain of 32 masses moving"></td>
+<td><img src="animations/b05-double-pendulum.gif" width="260" alt="Two double pendulums that start almost together and then part"></td>
+</tr>
+<tr>
+<td align="center">Figure-eight</td>
+<td align="center">FPUT chain</td>
+<td align="center">Double pendulum</td>
+</tr>
+</table>
+
+All the figures are in [`plots/`](plots/) and all the GIFs in [`animations/`](animations/).
 
 ## How the two languages are compared
 

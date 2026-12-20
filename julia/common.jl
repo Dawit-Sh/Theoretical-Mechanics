@@ -166,6 +166,7 @@ function bisect(f, a0, b0, tol)
         x = (a + b) / 2
         b - a <= tol && break
         fx = f(x)
+        fx == 0 && break
         if sign(fx) == sign(fa)
             a, fa = x, fx
         else

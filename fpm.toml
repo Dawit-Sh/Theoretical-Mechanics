@@ -55,3 +55,52 @@ name = "rigid_body_rotation"
 source-dir = "basics/08-rigid-body-rotation/fortran"
 main = "rigid_body_rotation.f90"
 
+[[executable]]
+name = "heavy_top"
+source-dir = "problems/01-heavy-top/fortran"
+main = "heavy_top.f90"
+
+[[executable]]
+name = "intermediate_axis"
+source-dir = "problems/02-intermediate-axis/fortran"
+main = "intermediate_axis.f90"
+
+[[executable]]
+name = "kapitza_mathieu"
+source-dir = "problems/03-kapitza-mathieu/fortran"
+main = "kapitza_mathieu.f90"
+
+[[executable]]
+name = "restricted_three_body"
+source-dir = "problems/04-restricted-three-body/fortran"
+main = "restricted_three_body.f90"
+
+[[executable]]
+name = "figure_eight"
+source-dir = "problems/05-figure-eight/fortran"
+main = "figure_eight.f90"
+
+[[executable]]
+name = "henon_heiles"
+source-dir = "problems/06-henon-heiles/fortran"
+main = "henon_heiles.f90"
+
+[[executable]]
+name = "perihelion_precession"
+source-dir = "problems/07-perihelion-precession/fortran"
+main = "perihelion_precession.f90"
+
+[[executable]]
+name = "fput"
+source-dir = "problems/08-fput/fortran"
+main = "fput.f90"
+
+[[executable]]
+name = "brachistochrone"
+source-dir = "problems/09-brachistochrone/fortran"
+main = "brachistochrone.f90"
+
+[[executable]]
+name = "symplectic_vs_rk"
+source-dir = "problems/10-symplectic-vs-rk/fortran"
+main = "symplectic_vs_rk.f90"

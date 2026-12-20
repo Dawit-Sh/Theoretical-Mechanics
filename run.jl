@@ -12,11 +12,14 @@ include(joinpath(ROOT, "julia", "tables.jl"))
 
 function find_items()
     items = Tuple{String,String}[]          # (folder, program name)
-    for group in ("basics", "problems"), folder in sort(readdir(joinpath(ROOT, group)))
-        fdir = joinpath(ROOT, group, folder, "fortran")
-        isdir(fdir) || continue
-        for f in readdir(fdir)
-            endswith(f, ".f90") && push!(items, (joinpath(group, folder), splitext(f)[1]))
+    for group in ("basics", "problems")
+        isdir(joinpath(ROOT, group)) || continue
+        for folder in sort(readdir(joinpath(ROOT, group)))
+            fdir = joinpath(ROOT, group, folder, "fortran")
+            isdir(fdir) || continue
+            for f in readdir(fdir)
+                endswith(f, ".f90") && push!(items, (joinpath(group, folder), splitext(f)[1]))
+            end
         end
     end
     return items
